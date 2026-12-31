@@ -139,6 +139,7 @@ dialog textarea,dialog input[type=search]{width:100%;font:inherit;color:inherit;
 .continua{font-style:italic;font-size:1.2em;color:var(--vinho)}
 #espera{position:fixed;inset:0;display:grid;place-items:center;background:var(--capa);color:var(--claro);z-index:9;font-size:20px;text-align:center;padding:24px}
 .junto{break-inside:avoid}.fluxo .junto:first-child>h3{margin-top:0}
+.fluxo .expandida{font-size:1.06em;line-height:1.5}.expandida .abre{color:var(--sombra);font-style:italic}
 </style></head><body>
 <header><button id="bs" type="button" aria-label="Sumário e marcações" title="Sumário e marcações"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button><button id="bq" type="button" aria-label="Buscar" title="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></button><span id="onde"></span><button id="bc" type="button" aria-pressed="false" aria-label="Marca-texto" title="Marca-texto"><svg viewBox="0 0 24 24"><path d="M9 15l-2 4h5l1.500-2M9 15l8-11 4 3-7.500 10z M3 22h18"/></svg></button><button id="bm" type="button" aria-pressed="false" aria-label="Marcar esta página" title="Marcar esta página"><svg viewBox="0 0 24 24"><path d="M7 3.500h10v17l-5-4-5 4z"/></svg></button><button id="ba" type="button" aria-label="Ajustes de leitura" title="Ajustes de leitura">Aa</button></header>
 <main id="livro"><div id="trilho">
@@ -155,7 +156,7 @@ dialog textarea,dialog input[type=search]{width:100%;font:inherit;color:inherit;
 <div id="barra" role="toolbar" aria-label="Marcação" hidden></div><div id="aviso" role="status" hidden></div>
 <dialog aria-label="Detalhe"><button id="fecha" type="button" aria-label="Fechar">×</button><div id="corpo"></div></dialog>
 <div id="espera"><noscript>O livro precisa de JavaScript para virar as páginas.</noscript></div>
-<script type="application/json" id="gloss">{"lemas":{},"formas":{}}</script><script type="application/json" id="indice">{"ano": 2027, "total": 365, "dias": {"01-01": "e6a96d51", "01-02": "5d4735f9"}, "meses": {"01": {"a": "3ca1067e", "v": "5cde76ba"}}}</script>
+<script type="application/json" id="gloss">{"lemas":{},"formas":{}}</script><script type="application/json" id="indice">{"ano": 2027, "total": 365, "dias": {"01-01": "a2c1a744", "01-02": "65822d75"}, "meses": {"01": {"a": "3ca1067e", "v": "82578acf"}}}</script>
 <script>window.iniciaLeitor=()=>{
 const $=s=>document.querySelector(s),R=document.documentElement,livro=$('#livro'),trilho=$('#trilho'),dlg=$('dialog'),corpo=$('#corpo');
 const partes=[...document.querySelectorAll('#trilho>.parte')],GL=JSON.parse($('#gloss').textContent);
