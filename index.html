@@ -138,6 +138,7 @@ dialog textarea,dialog input[type=search]{width:100%;font:inherit;color:inherit;
 .fontes{margin-top:1.4em;font-size:.8em;line-height:1.36;color:var(--ink2)}
 .continua{font-style:italic;font-size:1.2em;color:var(--vinho)}
 #espera{position:fixed;inset:0;display:grid;place-items:center;background:var(--capa);color:var(--claro);z-index:9;font-size:20px;text-align:center;padding:24px}
+.junto{break-inside:avoid}.fluxo .junto:first-child>h3{margin-top:0}
 </style></head><body>
 <header><button id="bs" type="button" aria-label="Sumário e marcações" title="Sumário e marcações"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button><button id="bq" type="button" aria-label="Buscar" title="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></button><span id="onde"></span><button id="bc" type="button" aria-pressed="false" aria-label="Marca-texto" title="Marca-texto"><svg viewBox="0 0 24 24"><path d="M9 15l-2 4h5l1.500-2M9 15l8-11 4 3-7.500 10z M3 22h18"/></svg></button><button id="bm" type="button" aria-pressed="false" aria-label="Marcar esta página" title="Marcar esta página"><svg viewBox="0 0 24 24"><path d="M7 3.500h10v17l-5-4-5 4z"/></svg></button><button id="ba" type="button" aria-label="Ajustes de leitura" title="Ajustes de leitura">Aa</button></header>
 <main id="livro"><div id="trilho">
@@ -154,7 +155,7 @@ dialog textarea,dialog input[type=search]{width:100%;font:inherit;color:inherit;
 <div id="barra" role="toolbar" aria-label="Marcação" hidden></div><div id="aviso" role="status" hidden></div>
 <dialog aria-label="Detalhe"><button id="fecha" type="button" aria-label="Fechar">×</button><div id="corpo"></div></dialog>
 <div id="espera"><noscript>O livro precisa de JavaScript para virar as páginas.</noscript></div>
-<script type="application/json" id="gloss">{"lemas":{},"formas":{}}</script><script type="application/json" id="indice">{"ano": 2027, "total": 365, "dias": {"01-01": "a4979219", "01-02": "11b5349e"}, "meses": {"01": {"a": "3ca1067e", "v": "d213c0b3"}}}</script>
+<script type="application/json" id="gloss">{"lemas":{},"formas":{}}</script><script type="application/json" id="indice">{"ano": 2027, "total": 365, "dias": {"01-01": "6052cdb4", "01-02": "5d4735f9"}, "meses": {"01": {"a": "3ca1067e", "v": "8508aefa"}}}</script>
 <script>window.iniciaLeitor=()=>{
 const $=s=>document.querySelector(s),R=document.documentElement,livro=$('#livro'),trilho=$('#trilho'),dlg=$('dialog'),corpo=$('#corpo');
 const partes=[...document.querySelectorAll('#trilho>.parte')],GL=JSON.parse($('#gloss').textContent);
@@ -176,6 +177,11 @@ function monta(){
     const tb=x.firstElementChild;tb.style.fontSize='';tb.classList.remove('quebra');let z=parseFloat(getComputedStyle(tb).fontSize);
     while(tb.offsetWidth>x.clientWidth+1&&z>11.5){z-=.5;tb.style.fontSize=z+'px'}
     if(tb.offsetWidth>x.clientWidth+1)tb.classList.add('quebra');
+  }
+  for(const p of partes){ // dia que transborda por pouco encolhe a letra em até 14% para não deixar página quase vazia
+    const s=p.firstElementChild,r=s.querySelector('.reflexao');if(!r)continue;
+    const col=()=>[r,s.querySelector('.fim')].reduce((t,x)=>t+Math.floor((x.getBoundingClientRect().left-s.getBoundingClientRect().left)/(W/cols)+.001),0);
+    s.style.fontSize='';let n=col(),m=0;for(let z=.98;z>.85&&f*z>=15;z-=.02){s.style.fontSize=f*z+'px';const c=col();if(c<n){n=c;m=z}}s.style.fontSize=m?f*m+'px':'';
   }
   let t=0;
   partes.forEach((p,i)=>{
@@ -431,7 +437,7 @@ function acao(b){
   else if(a==='salva'&&m){m.n=$('#tx').value.trim();grava();dlg.close();aplica(parteK(m.k));diz(m.n?'Anotação salva':'Anotação vazia')}
   else if(a==='edita'&&m){dlg.close();mostra(rets(parteK(m.k),m.s,m.e),m)}
 }
-const chao=t=>{let s='';const mp=[];for(let i=0;i<t.length;i++){const c=/\s/.test(t[i])?' ':t[i].normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace('ς','σ');for(const x of c){if(x===' '&&s.endsWith(' '))continue;s+=x;mp.push(i)}}mp.push(t.length);return{s,mp}};
+const chao=t=>{let s='';const mp=[];for(let i=0;i<t.length;i++){const c=/\s/.test(t[i])?' ':t[i].normalize('NFD').replace(/[\p{M}\u200c]/gu,'').toLowerCase().replace('ς','σ');for(const x of c){if(x===' '&&s.endsWith(' '))continue;s+=x;mp.push(i)}}mp.push(t.length);return{s,mp}};
 let limpos=null;
 function busca(){abre('<h2>Buscar</h2><input type="search" id="q" aria-label="Palavra ou expressão" placeholder="Palavra, em português, hebraico ou grego" autocomplete="off" autofocus><div id="rq" aria-live="polite"></div>',true)}
 corpo.addEventListener('input',e=>{
